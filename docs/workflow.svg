@@ -1,42 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 630" role="img" aria-labelledby="title desc">
-<title id="title">Luna High 任务调度流程</title>
-<desc id="desc">主代理确认需求并选择一个执行者。三条路径汇合后，由主代理复核交付。关键信息不足时先查再问，交付后收到明确纠正时按规则记录并修正复核。</desc>
-<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7488a4"/></marker></defs>
-<rect width="1000" height="630" rx="22" fill="#f2f6fb"/>
-<g font-family="Inter,Segoe UI,Microsoft YaHei,PingFang SC,sans-serif" text-anchor="middle" fill="#152c48">
-<rect x="390" y="21" width="220" height="44" rx="14" fill="#dce7f6" stroke="#dce7f6"/>
-<text x="500" y="50" font-size="20" font-weight="600" fill="#27476c">用户提出需求</text>
-<path d="M500 65V91" stroke="#7488a4" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<rect x="205" y="94" width="590" height="104" rx="14" fill="#142f53" stroke="#142f53"/>
-<text x="500" y="133" font-size="24" font-weight="650" fill="white">Luna High  ·  确认授权与验收条件</text>
-<text x="500" y="171" font-size="17" font-weight="400" fill="#d5e6ff">认知复杂度　 /　 工作量　 /　 需求完整度　 /　 可验证性</text>
-<path d="M500 198V224H180V250" stroke="#7488a4" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<path d="M180 398V427H500V451" stroke="#7488a4" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<path d="M500 198V224H500V250" stroke="#7488a4" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<path d="M500 398V427H500V451" stroke="#7488a4" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<path d="M500 198V224H820V250" stroke="#7488a4" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<path d="M820 398V427H500V451" stroke="#7488a4" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<rect x="32" y="253" width="296" height="145" rx="14" fill="white" stroke="#cbd8e9"/>
-<rect x="115" y="267" width="130" height="31" rx="14" fill="#d8f4eb" stroke="#d8f4eb"/>
-<text x="180" y="289" font-size="17" font-weight="600" fill="#126354">自行完成</text>
-<text x="180" y="337" font-size="28" font-weight="700" fill="#126354">Luna High</text>
-<text x="180" y="375" font-size="17" font-weight="400" fill="#152c48">路径清晰，结果可验证</text>
-<rect x="352" y="253" width="296" height="145" rx="14" fill="white" stroke="#cbd8e9"/>
-<rect x="435" y="267" width="130" height="31" rx="14" fill="#e2edff" stroke="#e2edff"/>
-<text x="500" y="289" font-size="17" font-weight="600" fill="#1d53ab">executor</text>
-<text x="500" y="337" font-size="28" font-weight="700" fill="#1d53ab">Sol High</text>
-<text x="500" y="375" font-size="17" font-weight="400" fill="#152c48">多处逻辑联动，自行把握不足</text>
-<rect x="672" y="253" width="296" height="145" rx="14" fill="white" stroke="#cbd8e9"/>
-<rect x="755" y="267" width="130" height="31" rx="14" fill="#eee6ff" stroke="#eee6ff"/>
-<text x="820" y="289" font-size="17" font-weight="600" fill="#6a40a7">architect</text>
-<text x="820" y="337" font-size="28" font-weight="700" fill="#6a40a7">Astra Low</text>
-<text x="820" y="375" font-size="17" font-weight="400" fill="#152c48">架构取舍、算法与疑难排障</text>
-<rect x="205" y="454" width="590" height="65" rx="14" fill="#142f53" stroke="#142f53"/>
-<text x="500" y="495" font-size="23" font-weight="600" fill="white">主代理按风险复核关键证据，交付结果</text>
-<text x="256" y="560" font-size="19" font-weight="650" fill="#234e82">缺少关键信息</text>
-<text x="256" y="593" font-size="17" font-weight="400" fill="#152c48">先查项目资料，仍影响判断时再询问用户</text>
-<text x="744" y="560" font-size="19" font-weight="650" fill="#234e82">交付后收到明确纠正</text>
-<text x="744" y="593" font-size="17" font-weight="400" fill="#152c48">按规则记录，修正后重新复核与交付</text>
-<path d="M500 546V600" stroke="#cbd8e9"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1130" viewBox="0 0 1000 1130" role="img" aria-labelledby="title desc">
+<title id="title">Luna High 多代理调度与纠错流程</title>
+<desc id="desc">从四个维度评估任务，选择自行执行、委派 Sol 或 Astra，或查证后回问用户。答复后重新评估。交付后若用户明确纠正，按条件记录 corrections.tsv，修正后重新复核并交付。</desc>
+<defs>
+<marker id="m0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#8ea9c7" d="M0 0L8 4L0 8Z"/></marker>
+<marker id="m1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#54d9e8" d="M0 0L8 4L0 8Z"/></marker>
+<marker id="m2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#ffbd76" d="M0 0L8 4L0 8Z"/></marker>
+</defs><rect width="1000" height="1130" rx="20" fill="#101c2c"/>
+<g font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" text-anchor="middle">
+<rect x="372" y="20" width="196" height="56" rx="13" fill="#173658" stroke="#41658a" stroke-width="1.6"/>
+<text x="470" y="55" font-size="20" font-weight="600" fill="#edf6ff">用户提出需求</text>
+<path d="M470 76V109" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="345" y="110" width="250" height="56" rx="13" fill="#09243c" stroke="#72aeea" stroke-width="1.6"/>
+<text x="470" y="145" font-size="20" font-weight="600" fill="#edf6ff">Luna High 主代理</text>
+<path d="M470 166V194M140 194H800" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M140 194V221" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="47" y="222" width="186" height="56" rx="13" fill="#173658" stroke="#41658a" stroke-width="1.6"/>
+<text x="140" y="257" font-size="20" font-weight="600" fill="#edf6ff">认知复杂度</text>
+<path d="M140 278V307" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M360 194V221" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="267" y="222" width="186" height="56" rx="13" fill="#173658" stroke="#41658a" stroke-width="1.6"/>
+<text x="360" y="257" font-size="20" font-weight="600" fill="#edf6ff">工作量</text>
+<path d="M360 278V307" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M580 194V221" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="487" y="222" width="186" height="56" rx="13" fill="#173658" stroke="#41658a" stroke-width="1.6"/>
+<text x="580" y="257" font-size="20" font-weight="600" fill="#edf6ff">需求完整度</text>
+<path d="M580 278V307" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M800 194V221" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="707" y="222" width="186" height="56" rx="13" fill="#173658" stroke="#41658a" stroke-width="1.6"/>
+<text x="800" y="257" font-size="20" font-weight="600" fill="#edf6ff">可验证性</text>
+<path d="M800 278V307" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M140 307H800" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M470 307V335" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="370" y="336" width="200" height="56" rx="13" fill="#09243c" stroke="#72aeea" stroke-width="1.6"/>
+<text x="470" y="371" font-size="20" font-weight="600" fill="#edf6ff">选择执行策略</text>
+<path d="M470 392V419M140 419H800" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M140 419V439" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="140" y="465" font-size="18" font-weight="600" fill="#bfd8f5">路径明确可验证</text>
+<path d="M140 478V503" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="39" y="504" width="202" height="56" rx="13" fill="#173658" stroke="#41658a" stroke-width="1.6"/>
+<text x="140" y="539" font-size="20" font-weight="600" fill="#edf6ff">Luna High 自行完成</text>
+<path d="M360 419V439" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="360" y="465" font-size="18" font-weight="600" fill="#bfd8f5">多处逻辑把握不足</text>
+<path d="M360 478V503" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="259" y="504" width="202" height="56" rx="13" fill="#173658" stroke="#41658a" stroke-width="1.6"/>
+<text x="360" y="539" font-size="20" font-weight="600" fill="#edf6ff">Sol High 执行</text>
+<path d="M580 419V439" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="580" y="465" font-size="18" font-weight="600" fill="#bfd8f5">复杂推理或取舍</text>
+<path d="M580 478V503" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="479" y="504" width="202" height="56" rx="13" fill="#173658" stroke="#41658a" stroke-width="1.6"/>
+<text x="580" y="539" font-size="20" font-weight="600" fill="#edf6ff">Astra Low 执行</text>
+<path d="M800 419V439" fill="none" stroke="#54d9e8" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="800" y="465" font-size="18" font-weight="600" fill="#54d9e8">缺少关键信息</text>
+<path d="M800 478V503" fill="none" stroke="#54d9e8" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m1)"/>
+<rect x="699" y="504" width="202" height="56" rx="13" fill="#103b48" stroke="#54d9e8" stroke-width="1.6"/>
+<text x="800" y="539" font-size="20" font-weight="600" fill="#54d9e8">查阅项目资料</text>
+<path d="M800 560V570M800 606V620" fill="none" stroke="#54d9e8" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m1)"/>
+<text x="800" y="597" font-size="17" font-weight="600" fill="#54d9e8">仍影响判断</text>
+<rect x="699" y="621" width="202" height="56" rx="13" fill="#103b48" stroke="#54d9e8" stroke-width="1.6"/>
+<text x="800" y="656" font-size="20" font-weight="600" fill="#54d9e8">向用户询问</text>
+<path d="M901 649H955V138H596" fill="none" stroke="#54d9e8" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m1)"/>
+<text x="862" y="118" font-size="18" font-weight="600" fill="#54d9e8">用户答复后重新评估</text>
+<path d="M360 560V590H580V560" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M470 590V620" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="333" y="621" width="274" height="56" rx="13" fill="#09243c" stroke="#72aeea" stroke-width="1.6"/>
+<text x="470" y="656" font-size="20" font-weight="600" fill="#edf6ff">主代理按风险复核</text>
+<path d="M140 560V749H359" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0)"/>
+<path d="M470 677V720" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="360" y="721" width="220" height="56" rx="13" fill="#173658" stroke="#41658a" stroke-width="1.6"/>
+<text x="470" y="756" font-size="20" font-weight="600" fill="#edf6ff">交付结果</text>
+<path d="M470 777V820" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="332" y="821" width="276" height="56" rx="13" fill="#09243c" stroke="#72aeea" stroke-width="1.6"/>
+<text x="470" y="856" font-size="20" font-weight="600" fill="#edf6ff">用户是否明确纠正？</text>
+<path d="M608 849H730" fill="none" stroke="#8ea9c7" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m0)"/>
+<text x="668" y="834" font-size="20" font-weight="600" fill="#edf6ff">否</text>
+<rect x="731" y="821" width="148" height="56" rx="13" fill="#173658" stroke="#41658a" stroke-width="1.6"/>
+<text x="805" y="856" font-size="20" font-weight="600" fill="#edf6ff">结束</text>
+<path d="M470 877V927" fill="none" stroke="#ffbd76" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m2)"/>
+<text x="498" y="908" font-size="20" font-weight="600" fill="#ffbd76">是</text>
+<rect x="303" y="928" width="334" height="56" rx="13" fill="#412f25" stroke="#ffbd76" stroke-width="1.6"/>
+<text x="470" y="963" font-size="20" font-weight="600" fill="#ffbd76">按条件记录 corrections.tsv</text>
+<path d="M470 984V1035" fill="none" stroke="#ffbd76" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m2)"/>
+<rect x="365" y="1036" width="210" height="56" rx="13" fill="#412f25" stroke="#ffbd76" stroke-width="1.6"/>
+<text x="470" y="1071" font-size="20" font-weight="600" fill="#ffbd76">修正任务</text>
+<path d="M575 1064H955V697H567V678" fill="none" stroke="#ffbd76" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#m2)"/>
+<text x="756" y="1041" font-size="18" font-weight="600" fill="#ffbd76">重新复核与交付</text>
+</g></svg>
