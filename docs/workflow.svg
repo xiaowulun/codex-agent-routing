@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 630" role="img" aria-labelledby="title desc">
+<title id="title">Luna High 任务调度流程</title>
+<desc id="desc">主代理确认需求并选择一个执行者。三条路径汇合后，由主代理复核交付。关键信息不足时先查再问，交付后收到明确纠正时按规则记录并修正复核。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7488a4"/></marker></defs>
+<rect width="1000" height="630" rx="22" fill="#f2f6fb"/>
+<g font-family="Inter,Segoe UI,Microsoft YaHei,PingFang SC,sans-serif" text-anchor="middle" fill="#152c48">
+<rect x="390" y="21" width="220" height="44" rx="14" fill="#dce7f6" stroke="#dce7f6"/>
+<text x="500" y="50" font-size="20" font-weight="600" fill="#27476c">用户提出需求</text>
+<path d="M500 65V91" stroke="#7488a4" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="205" y="94" width="590" height="104" rx="14" fill="#142f53" stroke="#142f53"/>
+<text x="500" y="133" font-size="24" font-weight="650" fill="white">Luna High  ·  确认授权与验收条件</text>
+<text x="500" y="171" font-size="17" font-weight="400" fill="#d5e6ff">认知复杂度　 /　 工作量　 /　 需求完整度　 /　 可验证性</text>
+<path d="M500 198V224H180V250" stroke="#7488a4" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M180 398V427H500V451" stroke="#7488a4" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M500 198V224H500V250" stroke="#7488a4" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M500 398V427H500V451" stroke="#7488a4" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M500 198V224H820V250" stroke="#7488a4" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M820 398V427H500V451" stroke="#7488a4" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="32" y="253" width="296" height="145" rx="14" fill="white" stroke="#cbd8e9"/>
+<rect x="115" y="267" width="130" height="31" rx="14" fill="#d8f4eb" stroke="#d8f4eb"/>
+<text x="180" y="289" font-size="17" font-weight="600" fill="#126354">自行完成</text>
+<text x="180" y="337" font-size="28" font-weight="700" fill="#126354">Luna High</text>
+<text x="180" y="375" font-size="17" font-weight="400" fill="#152c48">路径清晰，结果可验证</text>
+<rect x="352" y="253" width="296" height="145" rx="14" fill="white" stroke="#cbd8e9"/>
+<rect x="435" y="267" width="130" height="31" rx="14" fill="#e2edff" stroke="#e2edff"/>
+<text x="500" y="289" font-size="17" font-weight="600" fill="#1d53ab">executor</text>
+<text x="500" y="337" font-size="28" font-weight="700" fill="#1d53ab">Sol High</text>
+<text x="500" y="375" font-size="17" font-weight="400" fill="#152c48">多处逻辑联动，自行把握不足</text>
+<rect x="672" y="253" width="296" height="145" rx="14" fill="white" stroke="#cbd8e9"/>
+<rect x="755" y="267" width="130" height="31" rx="14" fill="#eee6ff" stroke="#eee6ff"/>
+<text x="820" y="289" font-size="17" font-weight="600" fill="#6a40a7">architect</text>
+<text x="820" y="337" font-size="28" font-weight="700" fill="#6a40a7">Astra Low</text>
+<text x="820" y="375" font-size="17" font-weight="400" fill="#152c48">架构取舍、算法与疑难排障</text>
+<rect x="205" y="454" width="590" height="65" rx="14" fill="#142f53" stroke="#142f53"/>
+<text x="500" y="495" font-size="23" font-weight="600" fill="white">主代理按风险复核关键证据，交付结果</text>
+<text x="256" y="560" font-size="19" font-weight="650" fill="#234e82">缺少关键信息</text>
+<text x="256" y="593" font-size="17" font-weight="400" fill="#152c48">先查项目资料，仍影响判断时再询问用户</text>
+<text x="744" y="560" font-size="19" font-weight="650" fill="#234e82">交付后收到明确纠正</text>
+<text x="744" y="593" font-size="17" font-weight="400" fill="#152c48">按规则记录，修正后重新复核与交付</text>
+<path d="M500 546V600" stroke="#cbd8e9"/>
+</g>
+</svg>
