@@ -4,6 +4,20 @@
 
 **核心判断**　先确定允许做什么，再判断谁有能力完成、靠什么验收。工作量和推理难度分别考虑。例如，按明确规则汇总一万份报告可以由 Luna 完成，而修改一行涉及跨系统坐标约定的公式可能需要 Astra。
 
+## 交给 AI 安装
+
+把下面这段话发给能访问目标项目和本地配置的 AI 助手即可。
+
+> 请阅读 https://github.com/xiaowulun/codex-agent-routing 并为当前项目安装这套调度规则。先检查本机 Codex 支持的配置位置、已有规则和可用模型。将 templates/AGENTS.md 中的调度和纠错规则合并到项目 AGENTS.md，保留原有约定。将 agents 目录中的两份 TOML 放到当前环境支持的项目级代理目录。修改已有文件前先备份。如果只能全局安装、同名角色有冲突或模型不可用，请说明影响并让我选择。完成后核对配置，列出实际修改的路径、如何启用 Luna High 主代理、哪些角色已被识别以及如何回退。无法确认的项目请明确标出。
+
+| 角色 | 默认模型与推理强度 | 配置 |
+| --- | --- | --- |
+| 主代理 | Luna High | 在会话中选择，遵循 [调度规则](templates/AGENTS.md) |
+| executor | Sol High | [executor.toml](agents/executor.toml) |
+| architect | Astra Low | [architect.toml](agents/architect.toml) |
+
+模型可用性取决于使用环境。切换模型时，同步修改对应 TOML 和调度规则中的模型名称。
+
 ## 工作流程
 
 ```mermaid
@@ -30,12 +44,9 @@ flowchart TD
     Q -->|否| Z[结束本次任务]
 ```
 
-## 如何使用
+## 使用示例
 
-1. 将 [规则模板](templates/AGENTS.md) 中适用的段落合并到目标项目的 AGENTS.md，保留已有项目约定。
-2. 核对当前环境的角色配置。这里用 executor 表示 Sol High，用 architect 表示 Astra Low。模型名称是这套方案的约定，模板本身不会安装模型、注册角色或开启委派权限。
-3. 用 [决策案例](docs/examples.md) 检查实际选择。先观察只读任务是否守住边界，再检查实施任务的交付证据。
-4. 如需记录纠正，可参考 [TSV 表头](templates/corrections.example.tsv)。实际日志留在项目本地，避免公开敏感信息。
+用 [决策案例](docs/examples.md) 了解不同任务如何分配。需要记录纠正时可参考 [TSV 表头](templates/corrections.example.tsv)。实际日志留在项目本地，避免公开敏感信息。
 
 ## 四个判断维度
 
