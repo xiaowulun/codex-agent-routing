@@ -2,6 +2,20 @@
 
 一套通过 AGENTS.md 描述的多代理协作规则。Luna High 接收任务，决定自行完成、委派执行或向用户澄清，并对最终交付负责。
 
+## 设计参考
+
+本项目的设计参考了以下两位工程师关于 Harness Engineering 的实践与思考。
+
+- **Lauren Tan（@poteto，土豆姐）**<br>
+  优先通过工程设计、自动化检查和实际验证提升 Agent 的可靠性。<br>
+  [阅读原文](https://potibo.dev/zh-CN/post/2111133080526495985)
+
+- **野崎（FLINTERS）**<br>
+  保持 Harness 精简，将机械化规则交给 Hooks，将特定业务流程交给 Skills，通过实际反馈持续优化。<br>
+  [阅读原文](https://zenn.dev/flinters_blog/articles/9a48d9514ba162)
+
+本仓库是基于上述思想，结合个人实际使用场景形成的一套多模型协作方案。建议根据自己的业务需求和使用习惯进行调整。
+
 ## 工作流程
 
 ![Luna High 四维评估、执行分流、回问用户与交付后纠错流程](docs/workflow.svg)
